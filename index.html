@@ -129,7 +129,8 @@ function boardUrl(key){
   return 'boards/EmailForms.html?'+options
  }
  const path='boards/'+key+'.html'
- if(key==='SplashVUp'||key==='SplashVUpDark')return path+'?motion=1220b'
+ if(key==='SplashVUp'||key==='SplashVUpDark')return path+'?motion=1220b&lang='+lang
+ if(key==='Main')return path+'?lang='+lang
  if(g==='Sign in'){const o=q({});if(lang==='ar')o.set('font',arabicFont);return path+'?'+o}
  return path
 }
@@ -138,7 +139,7 @@ function toolbar(name,refresh,update){
  const el=$('#tools');el.innerHTML='<div id=controls></div>'
  const c=$('#controls')
  if(name==='Archive'){c.innerHTML='<select aria-label="Archive category">'+studies.map(s=>'<option>'+s+'</option>').join('')+'</select>';return c.firstChild}
- if(name==='Identity'){c.innerHTML='<button id=replay>↻ Replay snip</button>';return null}
+ if(name==='Identity'){c.innerHTML='<select id=lang aria-label="Preview language"><option value=en lang=en>English</option><option value=fr lang=fr>Français</option><option value=ar lang=ar dir=rtl>العربية</option></select><button id=replay>↻ Replay snip</button>';$('#lang').value=lang;$('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem(preferenceKey,JSON.stringify({theme,lang,platform,arabicFont}))}catch{};refresh()};return null}
  if(!switched.has(name))return null
  c.innerHTML=`<button id=theme aria-label="Dark mode"></button>
   <select id=lang aria-label="Preview language"><option value=en lang=en>English</option><option value=fr lang=fr>Français</option><option value=ar lang=ar dir=rtl>العربية</option></select>

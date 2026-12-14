@@ -65,5 +65,17 @@ body{margin:0}
 </div>
 
 
+<script>
+const lang=new URLSearchParams(location.search).get('lang')
+const T={"leSalon design — final choices": ["leSalon : choix finaux", "leSalon: الخيارات النهائية"], "White app, one action colour (Sea teal), Alexandria for titles and salon names, the phone's own font for text, 12px corners, native controls on each phone (tab bar, sheets, back gestures).": ["Appli blanche, une seule couleur d’action (bleu-vert mer), Alexandria pour les titres et les noms de salon, la police du téléphone pour le texte, coins de 12 px, contrôles natifs sur chaque téléphone (barre d’onglets, feuilles, gestes de retour).", "تطبيق أبيض بلون واحد للإجراءات (أزرق مخضر بحري)، وخط Alexandria للعناوين وأسماء الصالونات، وخط الهاتف نفسه للنصوص، وزوايا 12 بكسل، وعناصر تحكم أصلية في كل هاتف (شريط التبويب والنوافذ وإيماءات الرجوع)."], "Titles · Alexandria (Arabic + Latin in one family)": ["Titres · Alexandria (arabe + latin dans une seule famille)", "العناوين · Alexandria (العربية واللاتينية في عائلة واحدة)"], "Body text uses the phone's own font (SF Pro / Roboto).": ["Le texte courant utilise la police du téléphone (SF Pro / Roboto).", "يستخدم النص الأساسي خط الهاتف نفسه (SF Pro / Roboto)."], "Logo · barber scissors": ["Logo · ciseaux de barbier", "الشعار · مقص الحلاق"], "The blades snip once and the name rises into place. Dark mode on deep teal #0F2A2D.": ["Les lames se referment une fois et le nom monte à sa place. Mode sombre sur bleu-vert profond #0F2A2D.", "تقص الشفرتان مرة واحدة ثم يصعد الاسم إلى مكانه. الوضع الداكن على أزرق مخضر عميق #0F2A2D."], "Background": ["Fond", "الخلفية"], "Background · dark": ["Fond · sombre", "الخلفية · داكن"], "Sea teal": ["Bleu-vert mer", "أزرق مخضر بحري"], "Sea teal · dark": ["Bleu-vert mer · sombre", "أزرق مخضر بحري · داكن"], "Surface": ["Surface", "السطح"], "Text": ["Texte", "النص"], "Text 2": ["Texte 2", "النص 2"], "Tint": ["Teinte", "درجة اللون"], "Success": ["Succès", "نجاح"], "Danger": ["Danger", "خطر"], "#0B6E79 · action colour": ["#0B6E79 · couleur d’action", "#0B6E79 · لون الإجراء"], "#0F1114 · dark": ["#0F1114 · sombre", "#0F1114 · داكن"], "#121417 · labels": ["#121417 · libellés", "#121417 · التسميات"], "#1E7F4F · open, accepted ✓": ["#1E7F4F · ouvert, accepté ✓", "#1E7F4F · مفتوح، مقبول ✓"], "#5A5F66 · secondary": ["#5A5F66 · secondaire", "#5A5F66 · ثانوي"], "#5CC4CE · action, dark mode": ["#5CC4CE · action, mode sombre", "#5CC4CE · الإجراء، الوضع الداكن"], "#B3261E · errors, always with icon": ["#B3261E · erreurs, toujours avec icône", "#B3261E · الأخطاء، دائمًا مع أيقونة"], "#E4F2F3 · chosen / soft panels": ["#E4F2F3 · choisi / panneaux doux", "#E4F2F3 · المحدد / لوحات هادئة"], "#F4F5F7 · grouped panels": ["#F4F5F7 · panneaux groupés", "#F4F5F7 · لوحات مجمّعة"], "#FFFFFF · light": ["#FFFFFF · clair", "#FFFFFF · فاتح"]}
+if(lang==='fr'||lang==='ar'){
+ const i=lang==='fr'?0:1
+ document.documentElement.lang=lang
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr'
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+ for(let n;n=w.nextNode();){const k=n.nodeValue.trim();if(T[k])n.nodeValue=T[k][i]}
+ document.querySelectorAll('svg').forEach(e=>e.closest('div').style.direction='ltr')
+}
+</script>
 </body>
 </html>
