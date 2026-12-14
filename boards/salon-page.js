@@ -52,9 +52,52 @@ if (stage === 'notimes') {
 }
 if (stage === 'walkins') cta = `<button class="btn">${t.getSpot} · ${money(15)}</button>`
 $('#app').innerHTML = `
-<div class="top"><button class="round" aria-label="${t.back}">${ic('back')}</button><div class="actions"><button class="round" aria-label="${t.share}">${ic('share')}</button><button class="round" aria-label="${t.fav}">${ic('heart')}</button></div></div>
+<div class="top"><button class="round" aria-label="${t.back}">${ic('back')}</button><div class="actions"><button class="round" aria-label="${t.share}">${ic('share')}</button><button class="round" id="heart" aria-label="${t.fav}" aria-pressed="false">${ic('heart')}</button></div></div>
 <div class="head"><img src="../icons/${salon.img}.svg" alt=""><div class="info"><h1>${salon.name}</h1><span class="meta">${salon.meta}</span><span class="status${stage === 'closed' ? ' closed' : ''}">${stage === 'closed' ? t.closed : t.open}</span></div></div>
 ${walk}
 <div class="scroll"><div class="body">${services}${times}</div></div>
 <div class="cta">${cta}</div>`
 document.title = salon.name + ' · ' + L('Page du salon', 'Salon page', 'صفحة الصالون')
+
+/* Heart: save / unsave with a toast. heart = off | saved | added | removed | sheet (guest), set by the Favorites board. */
+const heartMode = params.get('heart') || 'off'
+const guest = heartMode === 'sheet' || params.get('guest') === '1'
+const h = {
+  add: L('Ajouté aux favoris', 'Added to favorites', 'تزاد للمفضلة'), rem: L('Retiré des favoris', 'Removed from favorites', 'تنحّى من المفضلة'),
+  see: L('Voir', 'View', 'شوف'), undo: L('Annuler', 'Undo', 'تراجع'),
+  addLbl: L('Ajouter aux favoris', 'Add to favorites', 'زيد للمفضلة'), remLbl: L('Retirer des favoris', 'Remove from favorites', 'احذف من المفضلة'),
+  sheetT: L('Se connecter pour ajouter ce salon aux favoris', 'Sign in to save this salon', 'سجّل الدخول باش تزيد الصالون للمفضلة'),
+  apple: L('Se connecter avec Apple', 'Sign in with Apple', 'تسجيل الدخول باستخدام Apple'), google: L('Continuer avec Google', 'Continue with Google', 'المتابعة باستخدام Google'),
+  mail: L('Continuer par e-mail', 'Continue with email', 'المتابعة بالبريد الإلكتروني'), close: L('Fermer', 'Close', 'إغلاق'),
+}
+let saved = ['saved', 'added'].includes(heartMode), signedIn = !guest, toast = heartMode === 'added' ? 'add' : heartMode === 'removed' ? 'rem' : '', sheet = heartMode === 'sheet', hold = !!toast, pop = false, toastTimer
+const googleSvg = '<svg viewBox="0 0 24 24" style="stroke:none;fill:none"><path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.09-1.92 3.27-4.75 3.27-8.09Z"/><path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.99.66-2.25 1.05-3.72 1.05-2.86 0-5.29-1.93-6.16-4.53H2.16v2.84A11 11 0 0 0 12 23Z"/><path fill="#fbbc05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.16a11 11 0 0 0 0 9.88Z"/><path fill="#ea4335" d="M12 5.37c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.57 10.57 0 0 0 12 1a11 11 0 0 0-9.84 6.06L5.84 9.9A6.57 6.57 0 0 1 12 5.37Z"/></svg>'
+const xIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+const mailIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>'
+function paintHeart() {
+  const b = $('#heart')
+  b.classList.toggle('fav-on', saved)
+  b.setAttribute('aria-pressed', saved)
+  b.setAttribute('aria-label', saved ? h.remLbl : h.addLbl)
+  if (pop) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); pop = false }
+  document.querySelector('.toast')?.remove(); document.querySelector('.scrim')?.remove(); document.querySelector('.sheet')?.remove()
+  const app = $('#app')
+  if (toast) app.insertAdjacentHTML('beforeend', `<div class="toast" role="status"><span>${toast === 'add' ? h.add : h.rem}</span><button data-act="${toast}">${toast === 'add' ? h.see : h.undo}</button></div>`)
+  if (sheet) app.insertAdjacentHTML('beforeend', `<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${h.sheetT}"><div class="grab"></div><button class="x" data-act="close" aria-label="${h.close}">${xIcon}</button><h2>${h.sheetT}</h2><div class="who"><img alt="" src="../icons/${salon.img}.svg"><div><b>${salon.name}</b><small>${salon.meta}</small></div></div>${document.documentElement.dataset.platform === 'ios' ? `<button class="sb apple" data-act="signin"><span aria-hidden="true"></span>${h.apple}</button>` : ''}<button class="sb" data-act="signin">${googleSvg}${h.google}</button><button class="sb main" data-act="signin">${mailIcon}${h.mail}</button></div>`)
+}
+function flash(kind) {
+  clearTimeout(toastTimer); toast = kind; hold = false; paintHeart()
+  toastTimer = setTimeout(() => { toast = ''; paintHeart() }, 4000)
+}
+$('#app').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]')?.dataset.act
+  if (e.target.closest('#heart')) {
+    if (!signedIn) { sheet = true; return paintHeart() }
+    saved = !saved; pop = true; flash(saved ? 'add' : 'rem'); return
+  }
+  if (act === 'close') { sheet = false; return paintHeart() }
+  if (act === 'signin') { sheet = false; signedIn = true; saved = true; pop = true; return flash('add') }
+  if (act === 'rem') { saved = true; pop = true; clearTimeout(toastTimer); toast = ''; return paintHeart() }
+  if (act === 'add') { clearTimeout(toastTimer); toast = ''; paintHeart() }
+})
+paintHeart()

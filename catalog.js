@@ -65,6 +65,13 @@ const boards = {
   "SplashVDown": {"title":"Splash · Rings on top · light","w":390,"h":844,"group":"Mark studies"},
   "SplashVDownDark": {"title":"Splash · Rings on top · dark","w":390,"h":844,"group":"Mark studies"},
   "Usual": {"title":"C · The usual — salon page","w":390,"h":844,"group":"Early concepts"},
+  "FavA": {"title":"A · Same cards, available first","w":390,"h":844,"group":"Favorites","variant":"a"},
+  "FavB": {"title":"B · Ready to go","w":390,"h":844,"group":"Favorites","variant":"b"},
+  "FavC": {"title":"C · Fastest first + compact list","w":390,"h":844,"group":"Favorites","variant":"c"},
+  "FavHeart1": {"title":"Heart · not saved (tap it)","w":390,"h":844,"group":"Favorites","kind":"heart","heart":"off"},
+  "FavHeart2": {"title":"Heart · saved + toast","w":390,"h":844,"group":"Favorites","kind":"heart","heart":"added"},
+  "FavHeart3": {"title":"Heart · removed + Undo","w":390,"h":844,"group":"Favorites","kind":"heart","heart":"removed"},
+  "FavHeart4": {"title":"Heart · guest → sign-in sheet","w":390,"h":844,"group":"Favorites","kind":"heart","heart":"sheet"},
   "SalonPage": {"title":"Salon page","w":390,"h":844,"group":"Salon details"},
   "SalonList": {"title":"Salon list","w":390,"h":844,"group":"Salon list"},
   "EmptyStates": {"title":"Empty states","w":390,"h":844,"group":"Empty states"}

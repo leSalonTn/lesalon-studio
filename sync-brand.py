@@ -1,6 +1,8 @@
 """Refresh the editable design boards from the app's scissors paths."""
 from pathlib import Path
 import json,re,shutil
+import utils.transport
+import utils.session
 app=Path('../leSalon-app/assets')
 shutil.copyfile(app/'images/icon.png','icon.png')
 m=json.loads((app/'scissors.json').read_text())
