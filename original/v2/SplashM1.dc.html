@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>Splash · Barber shears</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+.ba{animation: sa 2.8s ease-in-out infinite}.bb{animation: sb 2.8s ease-in-out infinite}.wm{animation: rise 2.8s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes sa{0%,8%{transform:rotate(0)}16%{transform:rotate(-16deg)}24%{transform:rotate(0)}32%{transform:rotate(-16deg)}40%,100%{transform:rotate(0)}}
+@keyframes sb{0%,8%{transform:rotate(0)}16%{transform:rotate(16deg)}24%{transform:rotate(0)}32%{transform:rotate(16deg)}40%,100%{transform:rotate(0)}}
+@keyframes rise{0%,40%{opacity:0;transform:translateY(10px)}55%,100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0B6E79; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px">
+  <svg width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(-2 -6)"><g class="ba" style="transform-origin: 60px 60px"><path d="M40 77 L49 85 Q86 60 112 27 Q78 50 40 77 Z" fill="#FFFFFF"/>
+        
+        <ellipse cx="30" cy="89" rx="14.5" ry="12" stroke="#FFFFFF" stroke-width="7.5" fill="none" transform="rotate(-38 30 89)"/>
+        <path d="M18 100 Q11 106 10 113" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none"/></g><g class="bb" style="transform-origin: 60px 60px"><path d="M40 43 L49 35 Q86 60 112 93 Q78 70 40 43 Z" fill="#FFFFFF"/>
+        
+        <ellipse cx="30" cy="31" rx="14.5" ry="12" stroke="#FFFFFF" stroke-width="7.5" fill="none" transform="rotate(38 30 31)"/></g><circle cx="60" cy="60" r="4.5" fill="#0B6E79"/></g></svg>
+  <div class="wm"><span style="font-family: Alexandria, sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #FFFFFF">leSalon</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

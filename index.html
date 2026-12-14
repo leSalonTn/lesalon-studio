@@ -1,0 +1,240 @@
+<!doctype html><html lang=en><head><meta name="robots" content="noindex, nofollow"></head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>leSalon · Design studio</title>
+<link rel=icon href=icon.png><link rel=stylesheet href=fonts/type.css>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f2;color:#122c30;font:14px system-ui}
+b,h1{font-family:Alexandria,sans-serif}b{font-size:20px}small{font-size:13px;color:#56696c}a,button{font:inherit;font-weight:550;color:inherit;background:none;border:none;cursor:pointer;text-decoration:none}
+button{padding:10px 13px;border-radius:8px}button:hover{background:#dbe9e9}
+/* sidebar */
+#side{position:fixed;inset:0 auto 0 0;width:220px;background:white;border-inline-end:1px solid #dce3e3;overflow:auto;z-index:20;display:flex;flex-direction:column;padding-bottom:20px;scrollbar-width:thin}
+#side .brand{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;position:sticky;top:0;background:white;z-index:1}
+#side .brand img{border-radius:9px}#side .brand div{display:grid;line-height:1.15}#side .brand small{font-size:12px}
+#side h2{font:600 11px Alexandria,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6a7d80;margin:16px 16px 4px}
+#side a{display:block;margin:1px 8px;padding:8px 10px;border-radius:8px;font-size:14px}
+#side a:hover{background:#dbe9e9}#side a.active{background:#0b6e79;color:white}
+#side a.ext{color:#086771}
+#scrim{display:none;position:fixed;inset:0;background:#08292e99;z-index:15}
+#bar{display:none;position:sticky;top:0;z-index:10;align-items:center;gap:10px;padding:8px 4%;background:white;border-bottom:1px solid #dce3e3}
+#bar button{border:1px solid #cbd8d9;font-size:18px;line-height:1;padding:8px 12px}
+#wrap{margin-inline-start:220px}
+main{margin:auto;max-width:1370px;padding:24px 4%}
+.line{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(23px,3vw,32px);letter-spacing:-1px;margin:0}p{color:#4a6366;margin:8px 0 0;line-height:1.5}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:28px;align-items:start;margin-top:22px}
+article{min-width:0;max-width:390px;width:100%;margin:auto}article.wide{grid-column:1/-1;max-width:none}
+footer{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:9px;font-size:13px;font-weight:600}footer a{color:#086771}
+iframe{border:0;transform-origin:0 0;background:white;pointer-events:none}
+figure{margin:0;overflow:hidden;border-radius:22px;box-shadow:0 2px 5px #16333912,0 12px 32px #16333909;cursor:zoom-in}.wide figure{border-radius:12px}
+#grid.identity{grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px;margin:20px auto}#grid.identity article:not(.wide){max-width:min(390px,calc((100vh - 250px)*.462 + 40px));min-width:min(180px,100%)}#grid.identity .wide{grid-column:1/-1}
+button,select{background:white;border:1px solid #cbd8d9;border-radius:9px;padding:9px 12px;color:#0b606a;font:600 14px system-ui}
+dialog{border:0;background:#edf2f2;padding:16px;border-radius:20px;max-width:96vw;max-height:96vh}dialog::backdrop{background:#08292ed9}dialog iframe{pointer-events:auto}dialog figure{cursor:default;max-width:86vw}dialog footer{flex-wrap:wrap}dialog a{margin-left:auto}
+#tools,#controls{display:flex;gap:8px;flex-wrap:wrap}
+#controls .platform{display:flex;background:white;border:1px solid #cbd8d9;border-radius:9px;padding:3px}
+#controls .platform button{border:0;border-radius:6px;padding:5px 10px}
+#controls button[aria-pressed=true]{background:#122c30;color:white}
+#grid.signin{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+#grid.phone{grid-template-columns:repeat(2,minmax(0,1fr));max-width:830px;margin:22px auto;gap:20px}
+#grid.single{grid-template-columns:minmax(0,390px);justify-content:center}
+@media(max-width:900px){
+ #side{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px #0004}
+ body.menu #side{transform:none}body.menu #scrim{display:block}
+ #wrap{margin-inline-start:0}#bar{display:flex}
+}
+@media(max-width:700px){#grid.signin{grid-template-columns:1fr;gap:24px}}
+@media(max-width:590px){#grid.phone{grid-template-columns:1fr}}
+@media(max-width:600px){#grid.identity{gap:12px}main{padding:20px 4%}footer{font-size:12px}#grid.identity .wide{margin-top:15px}}
+</style>
+<aside id=side aria-label="Studio navigation"></aside><div id=scrim></div>
+<div id=wrap>
+<div id=bar><button aria-label="Open menu" id=burger>☰</button><b>leSalon</b><small>Design studio</small></div>
+<main><div class=line><h1></h1><div id=tools></div></div><p></p><div id=grid></div></main>
+</div>
+<dialog><footer><span></span><a target=_blank>Actual size ↗</a><button onclick="this.closest('dialog').close()">Close</button></footer><figure></figure></dialog>
+<script src="catalog.js?v=clean1"></script><script>
+const $=q=>document.querySelector(q), grid=$('#grid'), modal=$('dialog')
+/* Sidebar groups. Keys are the hash routes (spaces become hyphens), so old links keep working; only labels change. */
+const nav=[
+ {title:'Client',items:['Welcome','Salon list',['Salon details','Salon page'],'Sign in','Email forms','Phone','Booking','My bookings',['Queue','Walk-in (client)'],'Notifications','Profile','Empty states']},
+ {title:'Salon (barber)',items:[['Today','Aujourd’hui'],['Requests','Demandes'],['Barber queue','Sans RDV'],'Salon tab',['Barber onboarding','Inscription barbier']]},
+ {title:'Brand & history',items:['Identity',['Emails','E-mails'],'Archive']}
+]
+const labels={}
+for(const g of nav)for(const it of g.items){const [k,l]=Array.isArray(it)?it:[it,it];labels[k]=l}
+const sections={'Emails':'Supabase Auth code emails (confirm sign up and password reset), sent through Resend from noreply@le-salon.tech. Trilingual (FR, AR, EN) with the 6-digit code. Compare A (clean card) and B (teal header), light and dark, mobile and desktop, with images on or blocked. Sample code 250055; nothing is sent.','Barber onboarding':'Approved A (three steps) · Right after « Je gère un salon ». Services with prices, then name, city, what the salon offers and hours, then the account at the end. Pick a state to jump each design there; tap through to try validation. « J’ai déjà un compte » skips to sign-in. Sample data only, nothing is saved.','Today':'Salon Karim · Sample data at 10:10 in Tunis. Compare the next appointment with walk-ins. The barber chooses who goes next. Open a design to try the Requests link.','Requests':'D combines the compact timeline and quick replies. Choose Empty to preview client invitations. Try 10:00 for an overlap with Sami, or accept 11:00 and check 11:15. No messages are sent.','Barber queue':'Salon mode · The barber runs the walk-ins with one Next tap. Pick a state, open a design, tap Next, try Undo, add a walk-in or tap a client. Sample data only.','Salon tab':'Approved A (D69–D72) · Hours, services, salon info, what the salon offers, sharing (share icon, code, QR) and account. Sample data from Salon Karim (dev). Nothing is saved.','Queue':'Walk-in, client side. Choose a stage or open the design and tap Next stage. Try leaving or returning from My bookings. Sample data only.','My bookings':'Open the design and tap a visit to see details or try cancelling. All visits are examples. Reopen to reset.','Booking':'Open the preview to change the time or send a sample request. The barber still needs to accept. Pick Request sent to see the confirmation. No live bookings.','Phone':'First visit · Try the number pad, an empty submission or a sample number. This preview never saves a number or sends a request.','Notifications':'Shown right after joining a walk-in or sending a request, never at launch. Pick the context, then tap Turn on notifications to try the system prompt (Allow, Don’t Allow) or Not now. Preview only, nothing is sent.','Profile':'Open the design to try Sign out, then Sign in to reset the preview. Pick Signed out for the guest view. Sample account only.','Email forms':'Full-screen follow-ups to the approved sign-in. Open a preview to try sign-in, account creation, or password reset with sample data.','Sign in':'The full-screen forms use the scissors and wordmark. The booking sheet keeps its compact header.','Identity':'The current app mark in light and dark mode. Plays once at app speed, then reveals the approved welcome design. Replay to see the snip.','Salon details':'One live salon page. Pick a state: both services, appointments only, walk-ins only, closed today or no times left.','Welcome':'The approved illustration. Open a preview and tap the logo to replay.','Salon list':'Discovery · Distance, availability and wait. Pick Location off to see the permission banner.','Empty states':'Launch with no salons, no nearby results, no filter match or a welcome with no salons yet.','Archive':'Earlier concepts · Kept for comparison. Includes the research that started the project.'}
+const studies=['Research','Early concepts','Type studies','Mark studies']
+/* Sections that get the shared language, theme, platform and 320 · Large text switches. */
+const switched=new Set(['Welcome','Salon list','Salon details','Sign in','Email forms','Phone','Booking','My bookings','Queue','Notifications','Profile','Empty states','Today','Requests','Barber queue','Salon tab','Barber onboarding'])
+const alias={'Research':'Archive'}
+const resize=new ResizeObserver(entries=>entries.forEach(({target:f})=>{const i=f.firstChild;if(!i)return;let scale=f.clientWidth/i.width;i.style.transform='scale('+scale+')';f.style.height=i.height*scale+'px'}))
+const preferenceKey='leSalon.studio.signin'
+const languages=['en','fr','ar']
+const initialStage=new URLSearchParams(location.search).get('today')
+/* One state per section; each picker below reads and writes these. */
+const state={
+ today:['walkins','walkempty','appointments','empty','closed','offline'].includes(initialStage)?initialStage:'busy',
+ request:'normal',shop:'both',bq:'normal',queue:'waiting',scenario:'upcoming',visit:'booking',
+ onboard:'start',notify:'queue',booking:'review',profile:'in',salon:'both',list:'normal',empty:'none'
+}
+let compact=false, arabicFont='alexandria', theme='light', lang='en', platform='ios'
+const soloWalk=()=>['walkins','walkempty'].includes(state.today)
+try{
+ const saved=JSON.parse(localStorage.getItem(preferenceKey))
+ if(saved?.arabicFont==='almarai')arabicFont='almarai'
+ if(saved?.platform==='android')platform='android'
+ if(saved?.theme==='dark')theme='dark'
+ if(languages.includes(saved?.lang))lang=saved.lang
+}catch{}
+/* State pickers per section: [state key, aria label, {value: label}] */
+const pickers={
+ 'Today':['today','Today scenario',{busy:'Both · Busy day',empty:'Empty day',closed:'Closed today',appointments:'Appointments only',walkins:'Walk-ins only',walkempty:'Walk-ins only · Empty',offline:'Offline'}],
+ 'Barber onboarding':['onboard','Onboarding state',{start:'Start',kbd:'Keyboard open (A)',services:'Services',salon:'Salon',account:'Account',success:'Success',errors:'Errors · prices',errorsname:'Errors · name',signin:'Already have an account',existing:'Existing salon found'}],
+ 'Salon tab':['shop','Salon offer',{both:'Appointments + walk-ins',appointments:'Appointments only',walkins:'Walk-ins only'}],
+ 'Requests':['request','Request scenario',{normal:'4 requests',empty:'Empty',offline:'Offline',expired:'Expires on reply',cancelled:'Withdrawn on reply'}],
+ 'Queue':['queue','Walk-in stage',{join:'Review & join',waiting:'Waiting · #4',second:'Almost there · #2',first:'Next up · #1',called:'Called',service:'In service',done:'Finished',offline:'Reconnecting',closed:'Walk-ins closed'}],
+ 'Barber queue':['bq','Walk-ins state',{normal:'1 in chair · 3 waiting',nochair:'Nobody called yet',last:'Last client',empty:'No walk-ins yet',appt:'Appointment soon',paused:'Walk-ins paused',offline:'Reconnecting'}],
+ 'My bookings':['scenario','Booking scenario',{upcoming:'Upcoming',history:'History',empty:'Empty'}],
+ 'Phone':['visit','Visit type',{booking:'Booking',queue:'Walk-in'}],
+ 'Notifications':['notify','Notification context',{queue:'Walk-in (my spot)',booking:'Booking request sent'}],
+ 'Booking':['booking','Booking step',{review:'Review request',sent:'Request sent'}],
+ 'Profile':['profile','Account state',{in:'Signed in',out:'Signed out'}],
+ 'Salon details':['salon','Salon page state',{both:'Both services',appointments:'Appointments only',walkins:'Walk-ins only',closed:'Closed today',notimes:'No times left'}],
+ 'Salon list':['list','Salon list state',{normal:'Normal',nolocation:'Location off'}],
+ 'Empty states':['empty','Empty state',{none:'No salons yet',far:'None near you',filter:'Filter has no result',welcome:'Welcome · no salons yet'}]
+}
+const sizeOf=d=>compact&&switched.has(d.group)&&d.w<400?[320,640]:[d.w,d.h]
+function boardUrl(key){
+ const board=boards[key], g=board.group
+ if(g==='Emails')return 'boards/EmailOne.html?'+new URLSearchParams({tpl:board.tpl,theme})
+ const base={theme,lang,platform}
+ if(switched.has(g)&&g!=='Welcome'||g==='Welcome')base.large=+compact
+ const q=o=>new URLSearchParams({...base,...o})
+ if(g==='Today' && soloWalk())return 'boards/BarberQueue.html?'+q({v:4,variant:'a',mode:'walkins',stage:state.today==='walkempty'?'empty':'normal'})
+ if(g==='Today')return 'boards/Today.html?'+q({v:70,variant:board.variant,stage:board.stage||state.today,...(board.brk?{brk:board.brk}:{})})
+ if(g==='Barber onboarding')return 'boards/Onboarding.html?'+q({variant:board.variant,stage:state.onboard})
+ if(g==='Salon tab')return 'boards/Shop.html?'+q({variant:board.variant,stage:state.shop})
+ if(g==='Requests')return 'boards/Requests.html?'+q({variant:board.variant,stage:state.request})
+ if(g==='Welcome')return 'boards/Welcome.html?'+q({})
+ if(g==='Barber queue')return 'boards/BarberQueue.html?'+q({variant:board.variant,stage:state.bq})
+ if(g==='Queue')return 'boards/Queue.html?'+q({variant:board.variant,stage:state.queue})
+ if(g==='Phone')return 'boards/Phone.html?'+q({variant:board.variant,visit:state.visit})
+ if(g==='My bookings')return 'boards/Visits.html?'+q({variant:board.variant,scenario:state.scenario})
+ if(g==='Booking')return 'boards/Booking.html?'+q({variant:board.variant,...(state.booking==='sent'?{state:'sent'}:{})})
+ if(g==='Notifications')return 'boards/Notify.html?'+q({variant:board.variant,context:state.notify})
+ if(g==='Profile')return 'boards/Profile.html?'+q({variant:board.variant,...(state.profile==='out'?{guest:1}:{})})
+ if(g==='Salon details')return 'boards/SalonPage.html?'+q({stage:state.salon})
+ if(g==='Salon list')return 'boards/SalonList.html?'+q({stage:state.list})
+ if(g==='Empty states')return 'boards/EmptyStates.html?'+q({stage:state.empty})
+ if(board.layout){
+  const options=q({layout:board.layout,mode:board.mode})
+  if(board.scenario)options.set('scenario',board.scenario)
+  return 'boards/EmailForms.html?'+options
+ }
+ const path='boards/'+key+'.html'
+ if(key==='SplashVUp'||key==='SplashVUpDark')return path+'?motion=1220b'
+ if(g==='Sign in'){const o=q({});if(lang==='ar')o.set('font',arabicFont);return path+'?'+o}
+ return path
+}
+function toolbar(name,refresh,update){
+ toolbar.sync=null
+ const el=$('#tools');el.innerHTML='<div id=controls></div>'
+ const c=$('#controls')
+ if(name==='Archive'){c.innerHTML='<select aria-label="Archive category">'+studies.map(s=>'<option>'+s+'</option>').join('')+'</select>';return c.firstChild}
+ if(name==='Identity'){c.innerHTML='<button id=replay>↻ Replay snip</button>';return null}
+ if(!switched.has(name))return null
+ c.innerHTML=`<button id=theme aria-label="Dark mode"></button>
+  <select id=lang aria-label="Preview language"><option value=en lang=en>English</option><option value=fr lang=fr>Français</option><option value=ar lang=ar dir=rtl>العربية</option></select>
+  <select id=arabic-font aria-label="Arabic font" title="Arabic font"><option value=alexandria>Alexandria</option><option value=almarai>Almarai</option></select>
+  <div class=platform role=group aria-label="Preview platform"><button value=ios>iOS</button><button value=android>Android</button></div>
+  <button id=large aria-label="320 wide, large text">320 · Large text</button>`
+ const p=pickers[name]
+ if(p){
+  const sel=document.createElement('select');sel.id='state';sel.setAttribute('aria-label',p[1])
+  for(const [k,l] of Object.entries(p[2]))sel.add(new Option(l,k))
+  sel.value=state[p[0]];sel.onchange=()=>{state[p[0]]=sel.value;update()}
+  c.prepend(sel)
+ }
+ const extra=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;c.append(b)}
+ if(name==='Welcome')extra('↻ Replay',refresh)
+ if(name==='Requests')extra('↻ Reset',update)
+ const platforms=c.querySelectorAll('.platform button')
+ const sync=()=>{
+  platforms.forEach(b=>b.setAttribute('aria-pressed',b.value===platform))
+  $('#theme').textContent=theme==='dark'?'☾ Dark':'☀ Light';$('#theme').setAttribute('aria-pressed',theme==='dark')
+  $('#lang').value=lang
+  $('#arabic-font').hidden=lang!=='ar'||name!=='Sign in';$('#arabic-font').value=arabicFont
+  $('#large').setAttribute('aria-pressed',compact)
+ }
+ toolbar.sync=sync;sync()
+ platforms.forEach(b=>b.onclick=()=>{if(platform===b.value)return;platform=b.value;update()})
+ $('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';update()}
+ $('#arabic-font').onchange=e=>{arabicFont=e.target.value;update()}
+ $('#lang').onchange=e=>{lang=e.target.value;update()}
+ $('#large').onclick=()=>{compact=!compact;update()}
+ return null
+}
+function frame(f,key){
+ const d=boards[key],i=document.createElement('iframe'),[w,h]=sizeOf(d)
+ i.width=w;i.height=h;i.title=d.title;i.src=boardUrl(key);i.tabIndex=-1
+ f.replaceChildren(i);resize.observe(f)
+}
+function inspect(key){
+ const d=boards[key],[w,h]=sizeOf(d);$('dialog span').textContent=d.group==='Today' && soloWalk()?'Walk-ins · Home with earnings':d.title;modal.dataset.key=key;$('dialog a').href=boardUrl(key)
+ $('dialog figure').style.width='min('+w+'px, '+(w/h*78)+'vh, 86vw)'
+ $('dialog .step')?.remove()
+ if(d.group==='Queue'){
+  const step=document.createElement('button')
+  step.className='step'
+  step.textContent='Next stage →'
+  step.onclick=()=>$('dialog iframe').contentWindow.postMessage('advance-queue',location.origin)
+  $('dialog a').before(step)
+ }
+ frame($('dialog figure'),key);modal.showModal()
+}
+function buildSide(){
+ $('#side').innerHTML='<div class=brand><img src=icon.png width=36 height=36 alt=""><div><b>leSalon</b><small>Design studio / v2</small></div></div>'+
+  nav.map(g=>'<h2>'+g.title+'</h2>'+g.items.map(it=>{const k=Array.isArray(it)?it[0]:it;return '<a href="#'+k.replaceAll(' ','-')+'" data-key="'+k+'">'+labels[k]+'</a>'}).join('')+(g.title==='Brand & history'?'<a class=ext href="audit/v1/index.html" target=_blank rel=noopener>v1 audit ↗</a>':'')).join('')
+}
+buildSide()
+const closeMenu=()=>document.body.classList.remove('menu')
+$('#burger').onclick=()=>document.body.classList.toggle('menu')
+$('#scrim').onclick=closeMenu
+$('#side').onclick=e=>{if(e.target.closest('a'))closeMenu()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()})
+function render(){
+ const raw=location.hash.slice(1).replaceAll('-',' ')
+ const id=alias[raw]||raw
+ const name=labels[id]?id:'Identity'
+ const shown=labels[name]
+ $('h1').textContent=name==='Identity'?'Logo & splash':shown;$('p').textContent=sections[name]
+ document.querySelectorAll('#side a[data-key]').forEach(a=>a.classList.toggle('active',a.dataset.key===name))
+ document.title=(name==='Identity'?'Logo & splash':shown)+' · leSalon Design studio'
+ const archive=toolbar(name,()=>show(),()=>update())
+ if(archive&&raw==='Research')archive.value='Research'
+ function update(){
+  toolbar.sync?.()
+  try{localStorage.setItem(preferenceKey,JSON.stringify({theme,lang,platform,arabicFont}))}catch{}
+  show()
+  const key=modal.dataset.key
+  if(modal.open&&key&&switched.has(boards[key].group)){inspect(key)}
+ }
+ function show(){
+ toolbar.sync?.()
+ resize.disconnect();grid.replaceChildren()
+ const keys0=name==='Today' && soloWalk()?['TodayA']:name==='Identity'?['SplashVUp','SplashVUpDark','Main']:Object.keys(boards).filter(k=>boards[k].group===(archive?.value||name))
+ const keys=keys0
+ grid.className=name==='Identity'?'identity':keys.length===1?'single':['Today','Requests','Welcome','Barber queue','Salon tab','Barber onboarding','Queue','Phone','Booking','Notifications'].includes(name)?'phone':['My bookings','Sign in','Profile'].includes(name)?'signin':''
+ if(name==='Today'){
+  $('h1').textContent=soloWalk()?'Walk-ins only':shown
+  $('p').textContent=soloWalk()?'Sample salon · Walk-ins is home. Try Next and Undo to see earnings change. Pause is unavailable when appointments are off.':state.today==='closed'?'Sample salon · Open the preview and tap Edit hours. Try today only or edit the full week. Changes reset when you reopen the preview.':state.today==='appointments'?'Sample salon · Appointments only. Today, Requests and Salon.':sections.Today
+ }
+ for(const key of keys){
+ const d=boards[key],a=document.createElement('article');if(d.w>400)a.className='wide'
+ const title=name==='Today' && soloWalk()?'Walk-ins · Home with earnings':key==='Main'?'Brand guidelines':key==='SplashVUp'?'Light':key==='SplashVUpDark'?'Dark':key==='CTeal'?'First draft · Superseded':d.title.replace(/^(Salon page|Welcome|Salon list) · /,'')
+ a.innerHTML='<footer><span></span><a href="'+boardUrl(key)+'" target="_blank" aria-label="Open '+key+' at actual size">↗</a></footer><figure tabindex="0" role="button"></figure>'
+ a.querySelector('span').textContent=title;grid.append(a);let f=a.lastChild;f.setAttribute('aria-label','Inspect '+title);f.onclick=()=>inspect(key);f.onkeydown=e=>{if(e.key==='Enter')inspect(key)};frame(f,key)
+ }
+ }
+ show();if(archive)archive.onchange=show;if($('#replay'))$('#replay').onclick=show
+ window.scrollTo(0,0)
+}
+window.onhashchange=render;render()
+</script></html>

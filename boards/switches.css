@@ -1,0 +1,6 @@
+/* Shared by every client/salon board: narrow viewport and Large text.
+   Large text is approximated with a 1.2 zoom inside a 320 x 640 frame (about 267 x 533 layout px). */
+@media (max-width: 360px) { body { width: 100vw !important } }
+html.zoomed body { zoom: 1.2; width: calc(320px / 1.2) !important; height: calc(640px / 1.2) !important; overflow: hidden }
+html.zoomed { overflow: hidden }
+@media (max-width: 360px) { nav div { font-size: 10px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } }

@@ -1,0 +1,31 @@
+*{box-sizing:border-box}body{margin:0;width:390px;height:844px;position:relative;overflow:hidden;font:16px -apple-system,BlinkMacSystemFont,system-ui;color:#121417;--teal:#0b6e79;--muted:#585e67;--line:#dfe3e6;--bg:#fff;background:var(--bg)}
+main{padding:60px 24px 40px}h1,b{font-family:Alexandria,sans-serif}h1{font-size:29px;letter-spacing:-1px;margin:0 0 10px;line-height:1.25}p{line-height:1.45;color:var(--muted);margin:0 0 26px}button,.field{font:600 16px system-ui;display:flex;justify-content:center;align-items:center;gap:12px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:14px;height:54px;width:100%}button svg{width:21px;height:21px}.primary{background:var(--teal);color:var(--bg);border:none}.close{width:44px;height:44px;border-radius:50%;border:none;background:#80889019}.link{color:var(--teal);font-weight:600}small{display:block;text-align:center;font-size:15px;margin:24px 0 0}.bar{position:absolute;bottom:10px;left:130px;width:130px;height:5px;background:currentColor;border-radius:5px}
+iframe,.shade{position:absolute;inset:0;width:100%;height:100%;border:0}.shade{background:#09161969}.A main{position:absolute;bottom:0;width:100%;border-radius:32px 32px 0 0;background:white;padding:12px 24px 52px}.grab{width:38px;height:5px;background:#d1d4d8;border-radius:5px;margin:auto auto 32px}.A .close{position:absolute;top:24px;right:20px}.A h1{font-size:25px;font-weight:600}.booking{display:flex;gap:12px;align-items:center;padding:16px 0;border-block:1px solid var(--line);margin:24px 0}.booking span{font-size:14px;color:var(--muted);line-height:1.6}.booking strong{margin-left:auto}.booking img{width:46px}.A button+button{margin-top:12px}
+.B .brand{margin:42px 0 24px;display:flex;align-items:center;gap:10px;font-size:23px}.brand img{width:44px;border-radius:12px}label{font-size:14px;font-weight:600}.field{margin:8px 0 18px;justify-content:space-between;padding:0 16px;font-weight:400;color:var(--muted)}.field svg{width:21px}.forgot{text-align:right;font-size:14px;margin:-4px 0 24px}.or{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:14px;margin:20px 0}.or:before,.or:after{content:'';height:1px;flex:1;background:var(--line)}
+body.light{--bg:#fff;--teal:#0b6e79;--line:#dfe3e6;--muted:#585e67;color:#121417}
+body.dark{--bg:#0f1113;--teal:#5cc4ce;--muted:#afb7bd;--line:#42484c;color:#f7f9fa}
+.A main{background:var(--bg)}.dark .shade{background:#0009}.booking strong{margin-left:0;margin-inline-start:auto}.A .close{right:auto;inset-inline-end:20px}.forgot{text-align:end}
+.back{padding:55px 20px 0}.back section{display:flex;align-items:center;gap:12px;margin-bottom:26px}.back section i{font:26px system-ui;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#80889022}.back i:nth-child(2){margin-inline-start:auto}.back img{width:64px}.back b{font-size:23px}.back span{font-size:14px;color:var(--muted);line-height:1.75}.back em{font:600 14px system-ui;color:#269661}.back article{background:#80889018;padding:16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.back article strong{font-size:20px}.back article button{width:auto;padding:0 12px;height:42px;color:var(--teal);border-color:var(--teal);font-size:14px}.back h2{font:700 20px Alexandria}.back p{display:flex;gap:12px;align-items:center}.back p strong{margin-inline-start:auto}.back p i{width:22px;height:22px;border:2px solid var(--teal);border-radius:50%;padding:3px;background:var(--teal);background-clip:content-box}
+:lang(fr) h1{font-size:24px}.A:lang(fr) h1{font-size:21px;max-width:270px}body:lang(ar){font-family:Alexandria,system-ui}html:lang(ar) h1{letter-spacing:0;line-height:1.5}.A:lang(ar) h1{font-size:23px}.back:lang(ar) i:first-child{transform:scaleX(-1)}
+.apple{background:#000;color:white;border:none}
+.dark .apple{background:white;color:black}
+.apple span{font:23px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;padding-bottom:3px}
+.B .apple+button{margin-top:12px}
+[data-platform=ios] .B .brand{margin:20px 0 16px}
+[data-platform=ios] .B .or{margin:14px 0}
+[data-platform=ios] .B p{margin-bottom:18px}
+[data-platform=android] body{font-family:Roboto,system-ui,sans-serif}
+[data-platform=android] button:not(.close){border-radius:28px}
+[data-platform=android] .bar{height:4px;width:108px;left:141px}
+[data-platform=android] .field{border-radius:6px}
+
+/* Balance Arabic headings and actions while retaining the system button font. */
+html:lang(ar) :is(h1, h2, .booking b, .back b) {font-weight:600}
+html:lang(ar) button {font-weight:500}
+@font-face{font-family:Almarai;src:url("../fonts/Almarai-Regular.ttf") format("truetype");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Almarai;src:url("../fonts/Almarai-Bold.ttf") format("truetype");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+html[data-font=almarai] body:lang(ar),html[data-font=almarai] :is(h1,h2,b){font-family:Almarai,Alexandria,system-ui}
+html[data-font=almarai] :is(button,.field,.back em){font-family:Almarai,system-ui}
+.B .brand{margin:12px 0 16px}
+.B:dir(rtl) .close svg{transform:scaleX(-1)}
+.B.dark .brand img{filter:invert(1) hue-rotate(180deg)}

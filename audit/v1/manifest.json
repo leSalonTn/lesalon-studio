@@ -1,0 +1,695 @@
+[
+ {
+  "id": "C1",
+  "app": "client",
+  "route": "Home",
+  "account": "guest",
+  "file": "web/C1-Home.jpg",
+  "state": "ok",
+  "notes": "Guest home: categories, offers, nearby, top shops. English UI. Logged-in variant (French, upcoming reservation card) in web/C1b-Home-loggedin.jpg. Dev-menu sheet appears on every cold start."
+ },
+ {
+  "id": "C2",
+  "app": "client",
+  "route": "MyOrder",
+  "account": "amine",
+  "file": "web/C2-MyOrder.jpg",
+  "state": "ok",
+  "notes": "Profile fixed by coordinator (BottomNavigation removed). Reservations/File d'attente tabs, search, filter, category chips; date-filter modal in M-client-FilterDateModal. Old redbox: web/C2-MyOrder-v1crash.jpg (v1 crash)."
+ },
+ {
+  "id": "C3",
+  "app": "client",
+  "route": "Favorite",
+  "account": "amine",
+  "file": "web/C3-Favorite.jpg",
+  "state": "ok",
+  "notes": "'Vos salons de coiffure récents' list of 2 recent salons. Tab labeled Magasins Récents; title/tab naming differs from 'Favorite'. Old redbox: web/C3-Favorite-v1crash.jpg (v1 crash)."
+ },
+ {
+  "id": "C4",
+  "app": "client",
+  "route": "Profile",
+  "account": "amine",
+  "file": "web/C4-Profile.jpg",
+  "state": "ok",
+  "notes": "Settings list: Profil, Changer le mot de passe, Langue, Mentions légales, Aide et support, Supprimer mon compte, Se déconnecter. Mixed FR/EN in logout modal. Old redbox: web/C4-Profile-v1crash.jpg (v1 crash)."
+ },
+ {
+  "id": "C5",
+  "app": "client",
+  "route": "Onboarding",
+  "account": "guest",
+  "file": null,
+  "state": "unreachable",
+  "notes": "App opens straight to Home for guests (also after pm clear); no navigation path found."
+ },
+ {
+  "id": "C6",
+  "app": "client",
+  "route": "SignIn",
+  "account": "guest",
+  "file": "web/C6-SignIn.jpg",
+  "state": "ok",
+  "notes": "Profile tab (guest) -> Sign In Required modal -> Sign In. Empty form. Retaken after coordinator's provider fix. Earlier v1 crash is in web/C6-SignIn-v1crash.jpg ('v1 crash, fixed locally for capture': useConfirmation must be used within ConfirmationProvider)."
+ },
+ {
+  "id": "C7",
+  "app": "client",
+  "route": "CreateAccount",
+  "account": "guest",
+  "file": "web/C7-CreateAccount.jpg",
+  "state": "ok",
+  "notes": "SignIn -> Sign Up link. Empty form, English."
+ },
+ {
+  "id": "C8",
+  "app": "client",
+  "route": "OTPVerification",
+  "account": "guest",
+  "file": null,
+  "state": "unreachable",
+  "notes": "Only reachable by submitting registration (sends SMS); not submitted."
+ },
+ {
+  "id": "C9",
+  "app": "client",
+  "route": "ForgotPassword",
+  "account": "guest",
+  "file": null,
+  "state": "unreachable",
+  "notes": "On SignIn, tapping 'Forgot Password?' does nothing (several attempts, even after provider fix); no navigation occurs. Barber app equivalent works. (not re-tested after second pass)"
+ },
+ {
+  "id": "C10",
+  "app": "client",
+  "route": "CreateNewPassword",
+  "account": "guest",
+  "file": null,
+  "state": "unreachable",
+  "notes": "Needs OTP flow from ForgotPassword."
+ },
+ {
+  "id": "C11",
+  "app": "client",
+  "route": "SelectLanguage",
+  "account": "amine",
+  "file": "web/C11-SelectLanguage.jpg",
+  "state": "ok",
+  "notes": "Profile > Langue."
+ },
+ {
+  "id": "C12",
+  "app": "client",
+  "route": "SelectLocation",
+  "account": "amine",
+  "file": "web/C12-SelectLocation.jpg",
+  "state": "ok",
+  "notes": "'Choisissez votre emplacement': search, 'Définir l'emplacement sur la carte', current-location map preview (Sousse), 'Utiliser l'emplacement actuel'. Shown on app start after reopening; earlier capture of the map was reclassified as C13."
+ },
+ {
+  "id": "C13",
+  "app": "client",
+  "route": "MapLocation",
+  "account": "amine",
+  "file": "web/C13-MapLocation.jpg",
+  "state": "ok",
+  "notes": "Full-screen Leaflet map 'Choose Location' with Popular Locations sheet (English title in French UI); Définir l'emplacement button/filter unresponsive to taps. Reached from location cards on shop lists."
+ },
+ {
+  "id": "C14",
+  "app": "client",
+  "route": "ProfileEdit",
+  "account": "amine",
+  "file": "web/C14-ProfileEdit.jpg",
+  "state": "ok",
+  "notes": "Profile > Profil. Avatar with edit pencil opens the Android system photo picker (not an app modal, not captured)."
+ },
+ {
+  "id": "C15",
+  "app": "client",
+  "route": "FeaturedBarberShop",
+  "account": "amine",
+  "file": "web/C15-FeaturedBarberShop.jpg",
+  "state": "ok",
+  "notes": "Home 'Voir tout' of 'Meilleurs salons'. Search + location + list. Location shows Sousse while profile says Tunis; filter icon and menu do nothing visible."
+ },
+ {
+  "id": "C16",
+  "app": "client",
+  "route": "CategoryBarberShops",
+  "account": "guest",
+  "file": "web/C16-CategoryBarberShops.jpg",
+  "state": "ok",
+  "notes": "Home categories 'See All'. English, shows 'Select Location' card; only 2 shops with 0 reviews."
+ },
+ {
+  "id": "C17",
+  "app": "client",
+  "route": "PopularStylist",
+  "account": "amine",
+  "file": null,
+  "state": "unreachable",
+  "notes": "No entry point found on Home, Profile or shop lists."
+ },
+ {
+  "id": "C18",
+  "app": "client",
+  "route": "SalonServices",
+  "account": "amine",
+  "file": "web/C18-SalonServices.jpg",
+  "state": "ok",
+  "notes": "Salon page (Elegance, protected by code ELEG01 prompt first). Status bar overlaps header content (no safe-area), 'Appeler le salon' truncated. Other variant (service chip + barber picker + Terminer) in web/C18b-SalonServices-offerflow.jpg (Medina)."
+ },
+ {
+  "id": "C19",
+  "app": "client",
+  "route": "SelectServices",
+  "account": "amine",
+  "file": "web/C19-SelectServices.jpg",
+  "state": "ok",
+  "notes": "Same salon page after choosing a barber: selected barber highlighted, 'Continuer' bar appears. Protected-salon code gate captured in M-client-SalonProtectedCode / M-client-SalonCodeInvalid."
+ },
+ {
+  "id": "C20",
+  "app": "client",
+  "route": "BookAppointment",
+  "account": "amine",
+  "file": "web/C20-BookAppointment.jpg",
+  "state": "ok",
+  "notes": "Calendar + 15-min slots; unavailable slots greyed in later run. French."
+ },
+ {
+  "id": "C21",
+  "app": "client",
+  "route": "FormDetail",
+  "account": "amine",
+  "file": "web/C21-FormDetail.jpg",
+  "state": "ok",
+  "notes": "Prefilled name/phone, note, terms checkbox. Hardcoded rating 4.8 / 120 Avis while salon has 0 reviews."
+ },
+ {
+  "id": "C22",
+  "app": "client",
+  "route": "BookingSummary",
+  "account": "amine",
+  "file": "web/C22-BookingSummary.jpg",
+  "state": "ok",
+  "notes": "Titled 'Paiement'. Service/price/promo picker. Same hardcoded 4.8 / 120 Avis."
+ },
+ {
+  "id": "C23",
+  "app": "client",
+  "route": "BookingSuccess",
+  "account": "amine",
+  "file": "web/C23-BookingSuccess.jpg",
+  "state": "ok",
+  "notes": "Booking Medina, Dec 17 10:30 confirmed. 'Voir la réservation' leads to MyOrder, which crashes."
+ },
+ {
+  "id": "C24",
+  "app": "client",
+  "route": "ChangePassword",
+  "account": "amine",
+  "file": "web/C24-ChangePassword.jpg",
+  "state": "ok",
+  "notes": "Profile > Changer le mot de passe."
+ },
+ {
+  "id": "C25",
+  "app": "client",
+  "route": "JoinQueue",
+  "account": "amine",
+  "file": "web/C25-JoinQueue.jpg",
+  "state": "ok",
+  "notes": "Salon page -> 'Rejoindre la file'. Service chips, barber picker, notes, coupons; confirm disabled until selection."
+ },
+ {
+  "id": "C26",
+  "app": "client",
+  "route": "QueueDetail",
+  "account": "amine",
+  "file": "web/C26-QueueDetail.jpg",
+  "state": "ok",
+  "notes": "Ma Commande > File d'attente > entry; active entry shows position #2, ETA 50 min, timeline, 'Annuler l'entrée' (not tapped). Grammar '1 personnes devant vous'."
+ },
+ {
+  "id": "C27",
+  "app": "client",
+  "route": "QueueSuccess",
+  "account": "amine",
+  "file": "web/C27-QueueSuccess.jpg",
+  "state": "ok",
+  "notes": "Joined queue at Salon Elegance Lac (ELEG01 code gate, Shampoing & soin, Mohamed). 'File rejointe avec succès !'."
+ },
+ {
+  "id": "C28",
+  "app": "client",
+  "route": "OrderDetail",
+  "account": "amine",
+  "file": "web/C28-OrderDetail.jpg",
+  "state": "ok",
+  "notes": "Home upcoming-reservation card. Timeline, services, price, salon info. No cancel button shown for this reservation."
+ },
+ {
+  "id": "M-client-SignInRequired",
+  "app": "client",
+  "route": "SignInRequiredModal",
+  "account": "guest",
+  "file": "web/M-client-SignInRequired.jpg",
+  "state": "ok",
+  "notes": "Guest taps Profile tab."
+ },
+ {
+  "id": "M-client-PromoSelection",
+  "app": "client",
+  "route": "PromoSelectionModal",
+  "account": "amine",
+  "file": "web/M-client-PromoSelection.jpg",
+  "state": "ok",
+  "notes": "From BookingSummary."
+ },
+ {
+  "id": "M-client-BookingError",
+  "app": "client",
+  "route": "Alert",
+  "account": "amine",
+  "file": "web/M-client-BookingError.jpg",
+  "state": "error",
+  "notes": "409: active queue entry blocks booking, v1 business rule, seed data conflict. Message: 'Le créneau horaire sélectionné n'est plus disponible'."
+ },
+ {
+  "id": "M-client-JoinQueueError",
+  "app": "client",
+  "route": "Alert",
+  "account": "amine",
+  "file": "web/M-client-JoinQueueError.jpg",
+  "state": "error",
+  "notes": "409: active queue entry blocks booking, v1 business rule, seed data conflict. Message: 'Vous avez déjà une entrée active ou une réservation aujourd'hui'."
+ },
+ {
+  "id": "M-client-SalonProtectedCode",
+  "app": "client",
+  "route": "SalonCodeGate",
+  "account": "amine",
+  "file": "web/M-client-SalonProtectedCode.jpg",
+  "state": "ok",
+  "notes": "Both seeded salons are code-protected; copy says '6 chiffres' but seed codes are alphanumeric (ELEG01) and keypad is numeric."
+ },
+ {
+  "id": "M-client-SalonCodeInvalid",
+  "app": "client",
+  "route": "SalonCodeGate",
+  "account": "amine",
+  "file": "web/M-client-SalonCodeInvalid.jpg",
+  "state": "error",
+  "notes": "'Code invalide' state (wrong salon code typed)."
+ },
+ {
+  "id": "B1",
+  "app": "barber",
+  "route": "Onboarding",
+  "account": "guest",
+  "file": null,
+  "state": "unreachable",
+  "notes": "App opens directly on SignIn."
+ },
+ {
+  "id": "B2",
+  "app": "barber",
+  "route": "SignIn",
+  "account": "guest",
+  "file": "web/B2-SignIn.jpg",
+  "state": "ok",
+  "notes": "English; shows after pm clear. Forgot Password in red."
+ },
+ {
+  "id": "B3",
+  "app": "barber",
+  "route": "CreateAccount",
+  "account": "guest",
+  "file": "web/B3-CreateAccount.jpg",
+  "state": "ok",
+  "notes": "Subtitle is placeholder 'Lorem ipsum dolor sit amet'; no back button."
+ },
+ {
+  "id": "B4",
+  "app": "barber",
+  "route": "OTPVerification",
+  "account": "guest",
+  "file": null,
+  "state": "unreachable",
+  "notes": "Requires submitting signup (SMS)."
+ },
+ {
+  "id": "B5",
+  "app": "barber",
+  "route": "ForgotPassword",
+  "account": "guest",
+  "file": "web/B5-ForgotPassword.jpg",
+  "state": "ok",
+  "notes": "No back button/header; sparse layout."
+ },
+ {
+  "id": "B6",
+  "app": "barber",
+  "route": "CreateNewPassword",
+  "account": "guest",
+  "file": null,
+  "state": "unreachable",
+  "notes": "Requires OTP step."
+ },
+ {
+  "id": "B7",
+  "app": "barber",
+  "route": "SelectLanguage",
+  "account": "mohamed",
+  "file": "web/B7-SelectLanguage.jpg",
+  "state": "ok",
+  "notes": "Profile > Langue. French selected."
+ },
+ {
+  "id": "B8",
+  "app": "barber",
+  "route": "MyInvitations",
+  "account": "walid",
+  "file": "web/B8-MyInvitations.jpg",
+  "state": "ok",
+  "notes": "Walid: Salons tab / Profile>Invitations shows pending invite (Decline/Accept, not tapped). Mixed English copy in French UI."
+ },
+ {
+  "id": "B9",
+  "app": "barber",
+  "route": "Home",
+  "account": "mohamed",
+  "file": "web/B9-Home.jpg",
+  "state": "ok",
+  "notes": "Employee home stats. A 'Failed to get push token' alert appears after login (M-barber-PushTokenAlert). No queue section visible."
+ },
+ {
+  "id": "B10",
+  "app": "barber",
+  "route": "Profile",
+  "account": "mohamed",
+  "file": "web/B10-Profile.jpg",
+  "state": "ok",
+  "notes": "Reached via gear icon on Home. Mixed FR/EN labels ('Select Salon', 'Mentions légales'). Opening the menu also reachable from Profil tab."
+ },
+ {
+  "id": "B11",
+  "app": "barber",
+  "route": "ProfileEdit",
+  "account": "mohamed",
+  "file": "web/B11-ProfileEdit.jpg",
+  "state": "ok",
+  "notes": "Profile > Profil."
+ },
+ {
+  "id": "B12",
+  "app": "barber",
+  "route": "UploadCIN",
+  "account": "mohamed",
+  "file": null,
+  "state": "unreachable",
+  "notes": "Only part of signup flow."
+ },
+ {
+  "id": "B13",
+  "app": "barber",
+  "route": "BarberList",
+  "account": "mohamed",
+  "file": null,
+  "state": "unreachable",
+  "notes": "Entry only appears for a profile state not available to test accounts."
+ },
+ {
+  "id": "B14",
+  "app": "barber",
+  "route": "ProfessionalInfo",
+  "account": "mohamed",
+  "file": null,
+  "state": "unreachable",
+  "notes": "Only reached from UploadCIN."
+ },
+ {
+  "id": "B15",
+  "app": "barber",
+  "route": "MySalons",
+  "account": "mohamed",
+  "file": "web/B15-MySalons.jpg",
+  "state": "ok",
+  "notes": "Salons tab."
+ },
+ {
+  "id": "B16",
+  "app": "barber",
+  "route": "EmployeeInfo",
+  "account": "mohamed",
+  "file": "web/B16-EmployeeInfo.jpg",
+  "state": "ok",
+  "notes": "Mixed FR/EN ('Years of Experience','CIN Number','Member since December 12 2026'). Also reachable by owner via Employés tab."
+ },
+ {
+  "id": "B17",
+  "app": "barber",
+  "route": "WorkingHours",
+  "account": "mohamed",
+  "file": "web/B17-WorkingHours.jpg",
+  "state": "ok",
+  "notes": "Profile > Heures de travail."
+ },
+ {
+  "id": "B18",
+  "app": "barber",
+  "route": "EmployeeReservations",
+  "account": "mohamed",
+  "file": "web/B18-EmployeeReservations.jpg",
+  "state": "ok",
+  "notes": "Home 'En attente' stat. One card has blank service name and '0 min' (Amine, 32 DT)."
+ },
+ {
+  "id": "B19",
+  "app": "barber",
+  "route": "SalonDetail",
+  "account": "mohamed",
+  "file": "web/B19-SalonDetail.jpg",
+  "state": "ok",
+  "notes": "MySalons > Voir les détails."
+ },
+ {
+  "id": "B20",
+  "app": "barber",
+  "route": "MyReviews",
+  "account": "mohamed",
+  "file": "web/B20-MyReviews.jpg",
+  "state": "ok",
+  "notes": "Profile > Mes avis."
+ },
+ {
+  "id": "B21",
+  "app": "barber",
+  "route": "SelectSalon",
+  "account": "mohamed",
+  "file": "web/B21-SelectSalon.jpg",
+  "state": "ok",
+  "notes": "Profile > Select Salon; no back button (system back exits app)."
+ },
+ {
+  "id": "B22",
+  "app": "barber",
+  "route": "ChangePassword",
+  "account": "mohamed",
+  "file": "web/B22-ChangePassword.jpg",
+  "state": "ok",
+  "notes": "Profile > Changer le mot de passe."
+ },
+ {
+  "id": "B23",
+  "app": "barber",
+  "route": "QueueDashboard",
+  "account": "salma",
+  "file": "web/B23-QueueDashboard.jpg",
+  "state": "ok",
+  "notes": "Owner 'File d'attente' tab (not shown for employee)."
+ },
+ {
+  "id": "B24",
+  "app": "barber",
+  "route": "BarberHome",
+  "account": "salma",
+  "file": "web/B24-BarberHome.jpg",
+  "state": "ok",
+  "notes": "Owner dashboard."
+ },
+ {
+  "id": "B25",
+  "app": "barber",
+  "route": "SalonLinks",
+  "account": "salma",
+  "file": "web/B25-SalonLinks.jpg",
+  "state": "ok",
+  "notes": "Profile > Liens du salon."
+ },
+ {
+  "id": "B26",
+  "app": "barber",
+  "route": "BarberEmployees",
+  "account": "salma",
+  "file": "web/B26-BarberEmployees.jpg",
+  "state": "ok",
+  "notes": "Employés tab."
+ },
+ {
+  "id": "B27",
+  "app": "barber",
+  "route": "InviteEmployee",
+  "account": "salma",
+  "file": "web/B27-InviteEmployee.jpg",
+  "state": "ok",
+  "notes": "English title in French UI."
+ },
+ {
+  "id": "B28",
+  "app": "barber",
+  "route": "BarberWorkingHours",
+  "account": "salma",
+  "file": "web/B28-BarberWorkingHours.jpg",
+  "state": "ok",
+  "notes": "Profile > Heures de travail."
+ },
+ {
+  "id": "B29",
+  "app": "barber",
+  "route": "CreateService",
+  "account": "salma",
+  "file": "web/B29-CreateService.jpg",
+  "state": "ok",
+  "notes": "Services > Créer. English 'Create Service' title."
+ },
+ {
+  "id": "B30",
+  "app": "barber",
+  "route": "BarberServices",
+  "account": "salma",
+  "file": "web/B30-BarberServices.jpg",
+  "state": "ok",
+  "notes": "Home > Services."
+ },
+ {
+  "id": "B31",
+  "app": "barber",
+  "route": "MyReviews (barber)",
+  "account": "salma",
+  "file": "web/B31-MyReviews-barber.jpg",
+  "state": "empty",
+  "notes": "'Aucun avis pour le moment'."
+ },
+ {
+  "id": "B32",
+  "app": "barber",
+  "route": "BarberCode",
+  "account": "salma",
+  "file": "web/B32-BarberCode.jpg",
+  "state": "ok",
+  "notes": "Profile > Changer le code barbier; English copy."
+ },
+ {
+  "id": "B33",
+  "app": "barber",
+  "route": "SalonFeatures",
+  "account": "salma",
+  "file": "web/B33-SalonFeatures.jpg",
+  "state": "ok",
+  "notes": "Profile > Fonctionnalités du Salon."
+ },
+ {
+  "id": "B34",
+  "app": "barber",
+  "route": "BarberReservations",
+  "account": "salma",
+  "file": "web/B34-BarberReservations.jpg",
+  "state": "ok",
+  "notes": "Réservations tab, date range + status chips."
+ },
+ {
+  "id": "M-barber-ReservationDetail",
+  "app": "barber",
+  "route": "ReservationDetailModal",
+  "account": "mohamed",
+  "file": "web/M-barber-ReservationDetail.jpg",
+  "state": "ok",
+  "notes": "Mixed FR/EN buttons ('Confirm Reservation')."
+ },
+ {
+  "id": "M-barber-QueueDetail",
+  "app": "barber",
+  "route": "QueueDetailModal",
+  "account": "salma",
+  "file": "web/M-barber-QueueDetail.jpg",
+  "state": "ok",
+  "notes": "Cancelled queue entry."
+ },
+ {
+  "id": "M-barber-FilterDate",
+  "app": "barber",
+  "route": "FilterDateModal",
+  "account": "mohamed",
+  "file": "web/M-barber-FilterDate.jpg",
+  "state": "ok",
+  "notes": "Native date picker."
+ },
+ {
+  "id": "M-barber-Logout",
+  "app": "barber",
+  "route": "LogoutModal",
+  "account": "mohamed",
+  "file": "web/M-barber-Logout.jpg",
+  "state": "ok",
+  "notes": "English text in French UI; cancelled."
+ },
+ {
+  "id": "M-barber-DeleteAccount",
+  "app": "barber",
+  "route": "DeleteAccountModal",
+  "account": "mohamed",
+  "file": "web/M-barber-DeleteAccount.jpg",
+  "state": "ok",
+  "notes": "Cancelled."
+ },
+ {
+  "id": "M-barber-PushTokenAlert",
+  "app": "barber",
+  "route": "Alert",
+  "account": "mohamed",
+  "file": "web/M-barber-PushTokenAlert.jpg",
+  "state": "error",
+  "notes": "'Failed to get push token' alert after login (emulator, no FCM)."
+ },
+ {
+  "id": "M-client-Logout",
+  "app": "client",
+  "route": "LogoutModal",
+  "account": "amine",
+  "file": "web/M-client-Logout.jpg",
+  "state": "ok",
+  "notes": "Profile > Se déconnecter; cancelled. English text in French UI."
+ },
+ {
+  "id": "M-client-DeleteAccount",
+  "app": "client",
+  "route": "DeleteAccountModal",
+  "account": "amine",
+  "file": "web/M-client-DeleteAccount.jpg",
+  "state": "ok",
+  "notes": "Profile > Supprimer mon compte; password field; cancelled via Annuler."
+ },
+ {
+  "id": "M-client-FilterDateModal",
+  "app": "client",
+  "route": "FilterDateModal",
+  "account": "amine",
+  "file": "web/M-client-FilterDateModal.jpg",
+  "state": "ok",
+  "notes": "MyOrder filter icon; English labels (Cancel/Apply) in French UI; cancelled."
+ }
+]

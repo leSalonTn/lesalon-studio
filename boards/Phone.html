@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>leSalon · Contact number</title>
+<link rel="stylesheet" href="../fonts/type.css"><link rel="stylesheet" href="switches.css"><script src="switches.js"></script>
+<link rel="stylesheet" href="phone.css">
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="top"><span>‹</span><span>♡</span></div>
+  <img src="../icons/salon-karim.svg" alt=""><strong>Salon Karim</strong>
+  <p>La Marsa · 0.8 km</p>
+  <div class="line"><b id="services"></b></div>
+  <div class="line"><span id="service"></span><b>15 DT</b></div>
+</div>
+<main>
+  <div class="grip"></div>
+  <header><meta name="robots" content="noindex, nofollow"><button id="back"></button><h1></h1></header>
+  <div class="summary">
+    <img src="../icons/salon-karim.svg" alt="">
+    <div><strong>Salon Karim</strong><small id="visit"></small></div>
+    <b>15 DT</b>
+  </div>
+  <p id="reason"></p>
+  <form id="phone" autocomplete="off">
+    <label for="number"></label>
+    <div class="field" dir="ltr">
+      <input id="prefix" inputmode="none" value="+216" maxlength="5">
+      <input id="number" inputmode="none" placeholder="20 123 456" maxlength="20" aria-describedby="error hint">
+    </div>
+    <div id="error" role="alert"></div>
+    <small id="hint"></small>
+  </form>
+  <div class="success" hidden><strong></strong><p></p></div>
+  <button id="continue" type="submit" form="phone"></button>
+</main>
+<div id="pad" dir="ltr"></div>
+<div class="home"></div>
+<script src="phone.js?v=contact"></script>
+</body>
+</html>

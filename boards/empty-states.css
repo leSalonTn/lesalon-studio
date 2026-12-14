@@ -1,0 +1,36 @@
+.hd{padding:58px 20px 0;display:flex;flex-direction:column;gap:14px}
+.hd h1{font-size:28px;line-height:1.15}
+.search{height:48px;border-radius:12px;background:var(--surface);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--muted);font-size:16px}
+.search svg{width:18px;height:18px}
+[data-platform=android] .search{border-radius:28px}
+.empty{flex:1;padding:24px 24px 120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.empty .disc{width:72px;height:72px;border-radius:50%;background:var(--tint);display:grid;place-items:center;color:var(--accent)}
+.empty .disc svg{width:36px;height:36px}
+.empty h2{font-size:22px;line-height:1.3}
+.empty p{margin:0;font-size:15px;color:var(--muted);line-height:1.45;max-width:300px}
+.empty .acts{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:6px}
+.empty.filter h2{font-size:21px}
+.empty.filter .acts{width:220px}
+.far{padding:0 20px 120px;display:flex;flex-direction:column}
+.far .empty{padding:24px 0 8px;flex:none}
+.far h3{font-size:15px;color:var(--muted);margin:18px 0 0;font-weight:600}
+.salon{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.avatar{width:52px;height:52px;flex:none;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center;font:700 22px Alexandria,sans-serif}
+.salon .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.salon .txt b{font:600 17px Alexandria,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.salon .txt small{font-size:13px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);padding-top:10px}
+/* welcome with no salons */
+.wel{flex:1;background:var(--accent);color:#fff;padding:72px 24px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+[data-theme=dark] .wel{background:#0b4f57}
+.wel .brand{font:700 44px/1 Alexandria,sans-serif}
+.wel .tag{margin:10px 0 0;font:600 24px/1.3 Alexandria,sans-serif}
+.wel .cards{display:flex;flex-direction:column;gap:8px}
+.wel .card{display:flex;align-items:center;gap:14px;background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 16px}
+.wel .card svg{width:24px;height:24px;color:var(--accent)}
+.wel .card b{display:block;font:600 16px Alexandria,sans-serif}
+.wel .card small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.wel-foot{padding:24px 24px 34px;display:flex;flex-direction:column;gap:12px}
+.wel-foot .btn.ghost{flex-direction:column;gap:1px;min-height:56px}
+.wel-foot .btn.ghost small{font-size:13px;color:var(--muted);font-weight:400}
+@media(max-width:360px){.hd{padding-inline:14px}.far{padding-inline:14px}.wel{padding-inline:18px}.wel-foot{padding-inline:18px}.wel .brand{font-size:38px}.wel .tag{font-size:21px}.hd h1{font-size:24px}}

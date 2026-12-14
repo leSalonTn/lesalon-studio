@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+:root{--bg:#fff;--surface:#f4f5f7;--ink:#121417;--muted:#5a5f66;--line:#e6e8eb;--accent:#0b6e79;--tint:#e4f2f3;--red:#b3261e;--on:#fff}
+[data-theme=dark]{--bg:#0f1114;--surface:#1a1d21;--ink:#f2f3f5;--muted:#a3a8b0;--line:#2a2e34;--accent:#5cc4ce;--tint:#143438;--red:#f2827a;--on:#10282b;color-scheme:dark}
+body{margin:0;width:390px;height:844px;position:relative;background:var(--bg);color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{height:calc(100% - 97px);overflow:auto;scrollbar-width:none;padding:52px 22px 12px}
+h1,h2,strong,.avatar{font-family:Alexandria,sans-serif;font-weight:600}
+h1{font-size:30px;margin:0 0 18px;letter-spacing:-.8px}
+:lang(ar){letter-spacing:normal}
+header,.row,button,nav{display:flex;align-items:center;gap:13px}
+header{margin-bottom:24px}
+strong{font-size:19px}
+small{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.avatar{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--accent);font-size:21px;flex:none}
+.avatar svg{width:34px;height:34px}
+section{margin-bottom:18px}
+.row{min-height:54px;position:relative;font-weight:500}
+.row+.row:before{content:'';position:absolute;inset-inline:35px 0;top:0;border-top:1px solid var(--line)}
+.row small{margin:0;margin-inline-start:auto}
+.next{width:17px;height:17px;color:var(--muted);margin-inline-start:auto}
+small+.next{margin:0}
+[dir=rtl] :is(.next,.out){transform:scaleX(-1)}
+button{font:inherit;font-weight:600;cursor:pointer;background:none;border:0;min-height:48px;color:var(--accent);padding:0;justify-content:center}
+button:active{opacity:.65}
+.exit,[value=out]{color:var(--red)}
+.login{background:var(--accent);color:var(--on);border-radius:12px;width:100%;margin-bottom:18px}
+.a{background:var(--surface)}
+.a section,.a .exit{background:var(--bg);border-radius:14px;padding-inline:16px}
+.a .exit{width:100%;justify-content:start;min-height:54px}
+.a header{padding-block:5px}
+.a .row svg:first-child{color:var(--accent)}
+nav{position:absolute;bottom:20px;inset-inline:14px;gap:0;padding:5px 6px;border-radius:42px;background:var(--bg);box-shadow:0 3px 24px #0001,0 0 0 1px var(--line)}
+nav div{flex:1;display:grid;justify-items:center;padding:6px 0;gap:2px;font-size:11px;font-weight:600;border-radius:32px}
+nav i{display:grid;place-items:center;height:26px}
+nav div:last-child{background:var(--tint);color:var(--accent)}
+nav .person{fill:currentColor}
+[data-platform=android] nav{inset-inline:0;bottom:0;background:var(--surface);border-radius:0;padding:6px 0 20px;box-shadow:none}
+[data-platform=android] nav div{background:none}
+[data-platform=android] nav div:last-child i{width:60px;background:var(--tint);border-radius:20px}
+[data-platform=android] nav i{height:32px}
+dialog{width:290px;padding:22px 0 0;border:0;border-radius:22px;background:var(--bg);color:inherit;text-align:center}
+dialog::backdrop{background:#08141780}
+h2{margin:0 14px;font-size:17px}
+p{margin:10px 20px 20px;font-size:14px;color:var(--muted)}
+form{display:flex;border-top:1px solid var(--line)}
+form button{flex:1;font-size:15px}
+form button+button{border-inline-start:1px solid var(--line)}
+[data-platform=android] dialog{width:325px;text-align:start;padding:24px 20px 10px}
+[data-platform=android] dialog :is(h2,p){margin-inline:0}
+[data-platform=android] form{border:0;justify-content:flex-end;gap:20px}
+[data-platform=android] form button{border:0;flex:none}

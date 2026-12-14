@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g id="shears" transform="translate(60 60)" fill="currentColor">
+ <path class="left" d="M6 1 L-21 -48 L-30 -55 C-29 -42 -18 -16 -5 4 Z"/><path class="right" d="M-6 1 L21 -48 L30 -55 C29 -42 18 -16 5 4 Z"/>
+ <g stroke="currentColor" fill="none" stroke-linejoin="round">
+ <path d="M-13 17 L0 -1 L13 17" stroke-width="11"/>
+ <circle cx="-22" cy="33" r="16" stroke-width="7.6"/><circle cx="22" cy="33" r="16" stroke-width="7.6"/>
+ <path d="M40 31 C45 35 51 33 54 29" stroke-width="4.6" stroke-linecap="round"/></g>
+ <circle r="6"/><circle r="3.4" fill="var(--bg)"/></g></svg>

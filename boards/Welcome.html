@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>leSalon · Welcome</title>
+<link rel="stylesheet" href="../fonts/type.css"><link rel="stylesheet" href="switches.css"><script src="switches.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;--sea:#0b6e79;--bg:white;--ink:#102d33;--soft:#466269;--mist:#e3f5f2;--accent:var(--sea);background:var(--bg);color:var(--ink);font:16px/1.45 system-ui}
+.dark{--bg:#10292c;--ink:#f6ffff;--soft:#bfd7d6;--mist:#204346;--accent:#76e0db;color-scheme:dark}
+main{width:min(100%,390px);min-height:max(750px,100svh);display:flex;flex-direction:column;margin:auto;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0;transition:transform .18s}button:active{transform:scale(.97)}
+header{flex:1;display:flex;flex-direction:column;align-items:center;padding:54px 23px 22px;justify-content:space-between;gap:20px;text-align:center}
+#brand{font:700 28px/1.3 Alexandria;display:flex;align-items:center;gap:7px;direction:ltr;color:var(--accent)}
+svg{width:40px;height:40px;overflow:visible}
+h1{font:700 36px/1.19 Alexandria;letter-spacing:-.035em;text-wrap:balance;margin:0}
+p{margin:14px auto 0;font-size:17px;max-width:320px;color:var(--soft);text-wrap:balance}
+footer{display:grid;gap:12px;padding:22px 23px 38px;background:var(--bg)}
+footer button{height:62px;border-radius:15px;font-size:18px;font-weight:650;background:var(--accent);color:var(--bg)}
+footer button+button{background:none;color:var(--accent);border:1.5px solid var(--accent)}
+small{display:block;font:14px/1.35 system-ui;color:var(--soft)}
+#visual{width:100%}
+.b header{background:linear-gradient(var(--mist),var(--bg) 78%);padding-inline:0}
+.b article{padding-inline:18px}.b #visual{order:-1}.b #brand{order:-2}
+.shop{display:block;width:100%}
+[dir=rtl] h1{letter-spacing:0;line-height:1.36}
+dialog{background:var(--bg);color:var(--ink);border:0;border-radius:22px;width:min(340px,90%);text-align:center;padding:24px}
+dialog::backdrop{background:#05232a88}dialog button{margin-top:18px;color:var(--accent);font-weight:bold;padding:10px}
+@media(max-height:790px){header{padding-top:28px;gap:12px}footer{padding-block:14px 22px}.shop{max-height:240px}h1{font-size:31px}}
+.miniature{height:min(74.36vw,290px);object-fit:contain;margin:auto}
+</style>
+<main><header><meta name="robots" content="noindex, nofollow"><button id="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g id="shears" transform="translate(60 60)" fill="currentColor">
+ <path class="left" d="M6 1 L-21 -48 L-30 -55 C-29 -42 -18 -16 -5 4 Z"/><path class="right" d="M-6 1 L21 -48 L30 -55 C29 -42 18 -16 5 4 Z"/>
+ <g stroke="currentColor" fill="none" stroke-linejoin="round">
+ <path d="M-13 17 L0 -1 L13 17" stroke-width="11"/>
+ <circle cx="-22" cy="33" r="16" stroke-width="7.6"/><circle cx="22" cy="33" r="16" stroke-width="7.6"/>
+ <path d="M40 31 C45 35 51 33 54 29" stroke-width="4.6" stroke-linecap="round"/></g>
+ <circle r="6"/><circle r="3.4" fill="var(--bg)"/></g></svg><span>leSalon</span></button><article><h1></h1><p></p></article><div id="visual"></div></header>
+<footer><button></button><button></button></footer></main>
+<dialog><b></b><small></small><button></button></dialog>
+<script>
+const params=new URLSearchParams(location.search)
+const lang=['fr','ar'].includes(params.get('lang'))?params.get('lang'):'en'
+const $=s=>document.querySelector(s)
+document.documentElement.lang=lang
+document.documentElement.dir=lang==='ar'?'rtl':'ltr'
+document.body.className='b'+(params.get('theme')==='dark'?' dark':'')
+const [headline,sub,find,run,free,replay,demo,back]={
+en:['Your barber, your time.','Book a time or get a walk-in spot before you leave home.','Find a barber','I run a salon','Free for barbers','Replay','Design preview only','Back'],
+fr:['Votre barbier, à votre rythme.','Prenez rendez-vous ou prenez votre tour, sans vous déplacer.','Trouver un barbier','J’ai un salon','Gratuit pour les barbiers','Rejouer','Aperçu de la maquette','Retour'],
+ar:['حلاقك على وقتك','احجز موعدًا أو خذ دورك قبل مغادرة البيت.','ابحث عن حلاق','عندي صالون','مجاني للحلاقين','إعادة العرض','معاينة التصميم فقط','رجوع']
+}[lang]
+$('h1').textContent=headline
+$('p').textContent=sub
+$('footer button').textContent=find
+$('footer button+button').innerHTML=run+'<small>'+free+'</small>'
+const preview=title=>{$('dialog b').textContent=title;$('dialog small').textContent=demo;$('dialog button').textContent=back;$('dialog').showModal()}
+$('dialog button').onclick=()=>$('dialog').close()
+document.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>preview(i?run:find))
+const visual=$('#visual')
+const shop=new Image()
+shop.alt=''
+shop.className='shop miniature'
+shop.src='../icons/welcome-sidi.png'
+visual.append(shop)
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const ease='cubic-bezier(.17,.85,.22,1)'
+const brand=$('#brand')
+brand.setAttribute('aria-label','leSalon · '+replay)
+function play(){
+ if(reduced.matches)return
+ document.getAnimations().forEach(a=>a.cancel())
+ const mark=$('svg'),r=mark.getBoundingClientRect(),m=$('main').getBoundingClientRect()
+ const start='translate('+(m.left+m.width/2-r.left-20)+'px,'+(m.height*.39-r.top-20)+'px) scale(3)'
+ mark.animate([{transform:start},{transform:start,offset:.36,easing:ease},{transform:'none'}],{duration:840})
+ ;[$('#brand span'),$('article'),...visual.children].forEach((el,i)=>el.animate({opacity:[0,1],translate:['0 22px','0 0']},{duration:550,delay:390+i*85,easing:ease,fill:'backwards'}))
+}
+brand.onclick=play
+if(!params.has('still')){
+ visual.style.visibility='hidden'
+ Promise.all([document.fonts.ready,shop.decode().catch(()=>{})]).then(()=>{
+  visual.style.visibility='visible'
+  play()
+ })
+}
+</script></html>

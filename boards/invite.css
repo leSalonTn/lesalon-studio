@@ -1,0 +1,5 @@
+#invite{position:fixed;inset:auto;inset-inline-start:0;bottom:0;margin:0;width:min(390px,100vw);max-width:100%;padding:24px 22px 28px;border-radius:26px 26px 0 0;text-align:start;background:var(--bg);color:var(--ink)}
+#invite h2{font-size:20px;margin:0}
+#invite p{margin:18px 0;padding:16px;border-radius:14px;background:var(--surface);font-size:16px;line-height:1.55;color:inherit;user-select:text}
+#invite button{font-weight:600;width:100%;border-radius:14px;text-align:center;color:var(--accent)}
+#invite button:first-of-type{background:var(--accent);color:var(--on);margin-bottom:6px}

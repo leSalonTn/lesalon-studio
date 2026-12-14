@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>What the big barber apps look like</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+</style>
+</helmet>
+<div style="width: 1280px; box-sizing: border-box; padding: 48px; background: #FFFFFF; color: #141414; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-size: 40px; line-height: 1.05">What the big barber apps look like</h1>
+    <p style="margin: 0; font-size: 16px; color: #4a4a4a; max-width: 900px">Most of them: a light screen, big photos, one strong colour on the Book button. theCut breaks the pattern with black and lime green. Colours and fonts below are from the brand's own page unless marked unverified. The mini phones are rough sketches of each app's key idea, not copies.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+    <sc-for list="{{apps}}" as="a" hint-placeholder-count="6">
+      <div style="border: 1px solid #E3E3E3; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+          <h2 style="margin: 0; font-size: 22px">{{a.name}}</h2>
+          <span style="font-size: 12px; color: #4a4a4a">{{a.where}}</span>
+        </div>
+        <div style="display: flex; gap: 14px">
+          <div style="width: 104px; height: 200px; flex: none; border-radius: 16px; border: 3px solid #141414; background: {{a.bg}}; padding: 10px 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; overflow: hidden">
+            <div style="height: 10px; width: 60%; border-radius: 3px; background: {{a.ink}}"></div>
+            <div style="height: 6px; width: 85%; border-radius: 3px; background: {{a.ink}}; opacity: 0.4"></div>
+            <div style="flex: 1; border-radius: {{a.shape}}; background: {{a.block}}"></div>
+            <div style="height: 22px; border-radius: 8px; background: {{a.btn}}"></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+            <div style="display: flex; gap: 4px; flex-wrap: wrap">
+              <sc-for list="{{a.chips}}" as="c" hint-placeholder-count="4">
+                <div style="display: flex; flex-direction: column; gap: 2px; width: 52px">
+                  <div style="height: 28px; border-radius: 6px; border: 1px solid #DDDDDD; background: {{c.hex}}"></div>
+                  <span style="font-size: 10px; color: #4a4a4a">{{c.label}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <p style="margin: 0; font-size: 13px; line-height: 1.4"><b>Type:</b> {{a.type}}</p>
+            <p style="margin: 0; font-size: 13px; line-height: 1.4"><b>Key idea:</b> {{a.idea}}</p>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #2a2a2a"><b>Take:</b> {{a.take}}</p>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #2a2a2a"><b>Avoid:</b> {{a.avoid}}</p>
+        <span style="font-size: 11px; color: #6a6a6a">{{a.src}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+    <div style="background: #F3F3F1; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 20px">Worth taking</h2>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5">1. Barber photos and prices visible before booking (theCut's most praised part).<br>2. One strong colour reserved for the main action (theCut's lime "Super button", Fresha's blue).<br>3. A characterful headline face over a plain UI face (Fresha, theCut).<br>4. Barber side: a home screen with today's schedule and money at a glance; day and 3-day calendar views (Squire).<br>5. Clear rebook / modify actions on each appointment (Squire).</p>
+    </div>
+    <div style="background: #141414; color: #FFFFFF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 20px">What none of them do — our opening</h2>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5">1. A real walk-in queue you join from home.<br>2. Arabic, right to left, done properly.<br>3. Cash-only salons: they all push card or Apple Pay.<br>4. Booking without forcing a new account first (a theCut complaint).</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() {
+return { apps: [
+ { name: 'theCut', where: 'USA · barbers only', bg: '#111111', ink: '#FFFFFF', block: '#333333', btn: '#D0FA52', shape: '4px',
+   chips: [{hex:'#000000',label:'Black'},{hex:'#181818',label:'Gray 2'},{hex:'#D0FA52',label:'Super green'},{hex:'#FFFFFF',label:'White'}],
+   type: 'Akira Expanded (caps headers) + Montserrat (body).', idea: 'Dark app, barber photo portfolios, one lime "Super button".',
+   take: 'Dark + one electric accent feels like a barber shop, not a spa. Portfolio before booking.', avoid: 'Shouting all-caps everywhere; forcing app install before booking.',
+   src: 'Source: thecut.co/brand-guidelines' },
+ { name: 'Fresha', where: 'Global · salons & spas', bg: '#FFFFFF', ink: '#0D1619', block: '#E9EEF0', btn: '#037AFF', shape: '12px',
+   chips: [{hex:'#0D1619',label:'Bunker'},{hex:'#FFFFFF',label:'White'},{hex:'#037AFF',label:'Azure'}],
+   type: 'Tartuffo (expressive serif, headlines) + Roobert (clean sans, UI).', idea: 'Lots of white, serif headlines, blue for key actions.',
+   take: 'Serif headline + plain UI = premium without hurting readability.', avoid: 'Spa-like softness; reads as beauty salon more than barber.',
+   src: 'Sources: fontsinuse.com (type, DesignStudio 2024) · mobbin.com (colours, aggregator, not official)' },
+ { name: 'Squire', where: 'USA · premium barbershops', bg: '#F4F4F4', ink: '#1A1A1A', block: '#DADADA', btn: '#1A1A1A', shape: '4px',
+   chips: [{hex:'#1A1A1A',label:'unverified'},{hex:'#F4F4F4',label:'unverified'}],
+   type: 'Not published.', idea: 'Barber app: customisable home (sales, schedule, clients), day / 3-day calendar, shop calendar with barbers side by side.',
+   take: 'The barber "Today" screen pattern and calendar views.', avoid: 'Rigid scheduling limits (owner reviews).',
+   src: 'Source: rh.design case study · colours unverified' },
+ { name: 'Planity', where: 'France · popular in francophone markets', bg: '#F1ECE4', ink: '#1E1E1E', block: '#C9B9A6', btn: '#1E1E1E', shape: '40px 40px 6px 6px',
+   chips: [{hex:'#F1ECE4',label:'beige ~'},{hex:'#8E8E8E',label:'gray ~'},{hex:'#1E1E1E',label:'black ~'}],
+   type: 'Not named publicly.', idea: '2023 rebrand: from black & white to vibrant colour, colour photos, gray + beige, an arch symbol, 3D illustrations.',
+   take: 'Warm neutrals + colour photography; one shape (the arch) used everywhere.', avoid: 'Beige-luxury look is getting common.',
+   src: 'Source: jai-un-pote-dans-la.com (Anagram) · hex values approximate' },
+ { name: 'Treatwell', where: 'Europe · beauty', bg: '#FFFFFF', ink: '#222222', block: '#F2D6CF', btn: '#222222', shape: '50%',
+   chips: [{hex:'#F2D6CF',label:'unverified'},{hex:'#222222',label:'unverified'}],
+   type: 'Customised F37 Ginger (2016 rebrand, may have changed).', idea: 'Richer colour palette with photography and abstract body shapes.',
+   take: 'Shapes as a brand signature.', avoid: 'Beauty-first mood; weak fit for barbers.',
+   src: 'Source: fontsinuse.com, designweek.co.uk' },
+ { name: 'GlossGenius', where: 'USA · independent pros', bg: '#FAF7F2', ink: '#1F1F1F', block: '#E5D3C3', btn: '#7A5C48', shape: '10px',
+   chips: [{hex:'#7A5C48',label:'example'},{hex:'#3F6F5E',label:'example'},{hex:'#B5523B',label:'example'}],
+   type: 'Not published.', idea: 'Each pro picks one of 21 accent colours / themes for their booking page.',
+   take: 'Let each salon pick its own accent: the salon page feels like theirs.', avoid: 'Too many choices can look messy.',
+   src: 'Source: glossgenius.com blog · swatches are examples, not their values' }
+]};
+}
+}
+</script>
+</body>
+</html>
