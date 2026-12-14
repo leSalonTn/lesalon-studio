@@ -1,4 +1,4 @@
-const items=[['a-confirm-signup','A · Clean card','Confirm sign up','leSalon code: 250055'],['b-confirm-signup','B · Teal header','Confirm sign up','leSalon code: 250055'],['a-reset-password','A · Clean card','Reset password','leSalon reset code: 250055'],['b-reset-password','B · Teal header','Reset password','leSalon reset code: 250055']]
+const items=[['confirm-signup','Approved','Confirm sign up','leSalon code: 250055'],['reset-password','Approved','Reset password','leSalon reset code: 250055']]
 const st={mode:'light',imgs:'on'};const m=document.getElementById('m');const cache={}
 async function get(n){return cache[n]??=(await (await fetch('emails/'+n+'.html')).text()).replaceAll('{{ .Token }}','250055')}
 function prep(h){

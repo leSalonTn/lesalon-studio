@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fr"><head><meta name="robots" content="noindex, nofollow"></head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta name="robots" content="noindex, nofollow"><link rel="icon" href="data:,"></head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E-mail · leSalon</title>
 <style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%;display:block}</style>
 <body><iframe id="f" title="e-mail"></iframe>
 <script>
 // One auth email, full size (Studio card). ?tpl=a-confirm-signup|b-confirm-signup|a-reset-password|b-reset-password &theme=dark &imgs=off
-const p=new URLSearchParams(location.search), tpl=/^[ab]-(confirm-signup|reset-password)$/.test(p.get('tpl'))?p.get('tpl'):'a-confirm-signup'
+const p=new URLSearchParams(location.search), tpl=/^([ab]-)?(confirm-signup|reset-password)$/.test(p.get('tpl'))?p.get('tpl'):'confirm-signup'
 fetch('emails/'+tpl+'.html').then(r=>r.text()).then(h=>{
   h=h.replaceAll('{{ .Token }}','250055')
   if(p.get('theme')==='dark')h=h.replace('@media (prefers-color-scheme: dark)','@media all').replace('background:#F2F6F7;">','background:#0E1719;">')
