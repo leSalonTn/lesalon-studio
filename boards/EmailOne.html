@@ -5,7 +5,7 @@
 <body><iframe id="f" title="e-mail"></iframe>
 <script>
 // One auth email, full size (Studio card). ?tpl=a-confirm-signup|b-confirm-signup|a-reset-password|b-reset-password &theme=dark &imgs=off
-const p=new URLSearchParams(location.search), tpl=/^[ab]-(confirm-signup|reset-password)$/.test(p.get('tpl'))?p.get('tpl'):'a-confirm-signup'
+const p=new URLSearchParams(location.search), tpl=/^([ab]-)?(confirm-signup|reset-password)$/.test(p.get('tpl'))?p.get('tpl'):'confirm-signup'
 fetch('emails/'+tpl+'.html').then(r=>r.text()).then(h=>{
   h=h.replaceAll('{{ .Token }}','250055')
   if(p.get('theme')==='dark')h=h.replace('@media (prefers-color-scheme: dark)','@media all').replace('background:#F2F6F7;">','background:#0E1719;">')
